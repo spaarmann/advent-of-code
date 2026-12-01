@@ -4,9 +4,11 @@ module Lib
     ( Day(..)
     , runExamples
     , runInput
+    , withParsec
     ) where
 
 import Data.Kind
+import Text.Parsec (Parsec, parse)
 
 type Example = (String, Int, Int)
 
@@ -42,3 +44,10 @@ runInput d = do
       p2 = part2 d input
   putStrLn $ "    part1 = " ++ show p1
   putStrLn $ "    part2 = " ++ show p2
+
+
+withParsec :: Parsec String () a -> String -> a
+withParsec p input = 
+  case parse p "" input of
+    Left e -> error (show e)
+    Right o -> o

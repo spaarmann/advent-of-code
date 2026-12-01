@@ -1,7 +1,11 @@
 module Day1
     ( Day1, day1
     ) where
-import Lib (Day (..))
+
+import Lib (Day (..), withParsec)
+
+import Text.Parsec
+import Data.List (sortOn)
 
 newtype Day1 = Day1 ()
 day1 = Day1 ()
@@ -9,30 +13,43 @@ day1 = Day1 ()
 instance Day Day1 where
   dayNum = const 1
   examples = const [example]
-  type Input Day1 = String
-  parseInput = const id
-  part1 = const Day1.part1
-  part2 = const Day1.part2
+  type Input Day1 = [Int]
+  parseInput = const $ withParsec ((read <$> many1 digit) `endBy` (char '\n'))
+  part1 = const $
+    foldl' (*) 1 . take 3 . map fst . reverse . sortOn snd . countOccurrences
+  part2 = const $
+    foldl' (*) 1 . take 3 . map fst . sortOn snd . countOccurrences
+
+-- This is horribly inefficient, but oh well
+countOccurrences :: (Eq a) => [a] -> [(a, Int)]
+countOccurrences [] = []
+countOccurrences (x:xs) = 
+  let occ = countOccurrences xs
+   in case lookup x occ of
+        Just n -> (x, n+1) : (filter ((/=) x . fst) occ)
+        Nothing -> (x, 1):occ
 
 example = (
-  "L68\n\
-  \L30\n\
-  \R48\n\
-  \L5\n\
-  \R60\n\
-  \L55\n\
-  \L1\n\
-  \L99\n\
-  \R14\n\
-  \L82",
-  3,
-  6)
-
-offset ('L':num) = -(read num)
-offset ('R':num) = read num
-
-wrap f a b = (f a b) `mod` 100
-zeroHits = length . filter (== 0) . scanl (wrap (+)) 50
-
-part1 = zeroHits . map offset . lines
-part2 = zeroHits . concatMap (\o -> replicate (abs o) (signum o)) . map offset . lines
+  "57\n\
+  \57\n\
+  \55\n\
+  \57\n\
+  \76\n\
+  \78\n\
+  \57\n\
+  \45\n\
+  \43\n\
+  \78\n\
+  \43\n\
+  \76\n\
+  \43\n\
+  \78\n\
+  \57\n\
+  \45\n\
+  \57\n\
+  \76\n\
+  \43\n\
+  \43\n\
+  \76\n",
+  186276,
+  193050)
