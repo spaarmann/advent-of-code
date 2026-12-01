@@ -7,6 +7,7 @@ module Day6
 import Text.Parsec
 import Data.Either
 import Data.List (transpose)
+import Data.Functor
 
 example = "123 328  51 64 \n\
           \ 45 64  387 23 \n\
@@ -17,11 +18,11 @@ type Op = Int -> Int -> Int
 
 parseOps = fromRight [] . parse (op `endBy` skipMany1 space) ""
   where
-    op = do _ <- char '*'; return ((*), 1)
-     <|> do _ <- char '+'; return ((+), 0)
+    op = char '*' $> ((*), 1)
+     <|> char '+' $> ((+), 0)
 parseInts = fromRight [] . parse parser ""
   where
-    parser = do spaces; (read <$> many1 digit) `endBy` spaces;
+    parser = spaces *> (read <$> many1 digit) `endBy` spaces
 
 parseInput :: String -> ([(Op, Int)], [[Int]])
 parseInput input =
