@@ -17,8 +17,8 @@ set main_path "app/Main.hs"
 set day_path "src/Day$day.hs"
 
 sed -i "/-- MARK:IMPORTS/i import Day$day (day$day)" "$main_path"
-sed -i "/-- MARK:DAYS/i\\    [\"day$day\"] -> runInput day$day"
-sed -i "/-- MARK:DAYS/i\\    [\"day$day\", \"e\"] -> runExamples day$day"
+sed -i "/-- MARK:DAYS/i\\    [\"day$day\"] -> runInput day$day" "$main_path"
+sed -i "/-- MARK:DAYS/i\\    [\"day$day\", \"e\"] -> runExamples day$day" "$main_path"
 
 cp ../tools/template_day.hs "$day_path"
 sed -i "s/%DAY%/$day/g" "$day_path"
