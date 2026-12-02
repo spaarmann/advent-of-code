@@ -2,6 +2,8 @@ module Day%DAY%
     ( Day%DAY%, day%DAY%
     ) where
 
+import Lib (Day (..))
+
 newtype Day%DAY% = Day%DAY% ()
 day%DAY% = Day%DAY% ()
 
