@@ -14,7 +14,7 @@ instance Day Day1 where
   dayNum = const 1
   examples = const [example]
   type Input Day1 = [Int]
-  parseInput = const $ withParsec ((read <$> many1 digit) `endBy` (char '\n'))
+  parseInput = const $ withParsec ((read <$> many1 digit) `sepBy` (char '\n'))
   part1 = const $
     foldl' (*) 1 . take 3 . map fst . reverse . sortOn snd . countOccurrences
   part2 = const $
@@ -50,6 +50,6 @@ example = (
   \76\n\
   \43\n\
   \43\n\
-  \76\n",
+  \76",
   186276,
   193050)
