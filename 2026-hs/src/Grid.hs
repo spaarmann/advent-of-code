@@ -10,6 +10,7 @@ module Grid
   , at'
   , enumerate
   , inBounds
+  , enumerateRows
   ) where
 
 import Text.Parsec.String (Parser)
@@ -62,3 +63,6 @@ at' (Grid g) i j = (g !! j) !! i
 enumerate :: Grid a -> [((Int, Int), a)]
 enumerate (Grid g) = 
   concatMap (\(j, r) -> map (\(i, x) -> ((i, j), x)) $ zip [0..] r) $ zip [0..] g
+
+enumerateRows :: Grid a -> [[(Int, a)]]
+enumerateRows (Grid g) = map (zip [0..]) g

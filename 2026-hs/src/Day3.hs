@@ -20,7 +20,7 @@ instance Day Day3 where
         \.....\n\
         \#...#",
         1,
-        0
+        1
       ),
       (
         "#.###\n\
@@ -29,7 +29,7 @@ instance Day Day3 where
         \.#.#.\n\
         \.##.#",
         1,
-        0
+        5
       ),
       (
         "#.#.#\n\
@@ -38,7 +38,18 @@ instance Day Day3 where
         \.....\n\
         \#.#.#",
         5,
-        0
+        6
+      ),
+      (
+        "..#....\n\
+        \....#..\n\
+        \.#....#\n\
+        \...#...\n\
+        \#....#.\n\
+        \..#....\n\
+        \....#..",
+        0,
+        6
       )
     ]
 
@@ -61,4 +72,16 @@ part1 g = length $
             br = (fst tr, snd tr + d)
          in G.inBounds g bl && G.inBounds g br && g `at` bl && g `at` br
 
-part2 _ = 0
+part2 g = length $
+  filter formSquare $
+    [(tl, tr) | tr <- cornerCandidates, tl <- topLeftOf tr]
+    where
+      cornerCandidates = (map fst . filter snd . G.enumerate) g
+      topLeftOf (i, j) = filter (g `at`) 
+        [(i', j') | i' <- [0 .. i - 1], j' <- [0 .. j]]
+      formSquare (tl, tr) =
+        let dX = (fst tr) - (fst tl)
+            dY = (snd tr) - (snd tl)
+            bl = (fst tl - dY, snd tl + dX)
+            br = (fst tr - dY, snd tr + dX)
+         in G.inBounds g bl && G.inBounds g br && g `at` bl && g `at` br
