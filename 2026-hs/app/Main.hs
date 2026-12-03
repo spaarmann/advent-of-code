@@ -2,6 +2,7 @@ module Main (main) where
 
 import Day1 (day1)
 import Day2 (day2)
+import Day3 (day3)
 -- MARK:IMPORTS
 
 import Lib (runExamples, runInput)
@@ -16,5 +17,7 @@ main = do
     ["day1", "e"] -> runExamples day1
     ["day2"] -> runInput day2
     ["day2", "e"] -> runExamples day2
+    ["day3"] -> runInput day3
+    ["day3", "e"] -> runExamples day3
     -- MARK:DAYS
     _ -> exitFailure
